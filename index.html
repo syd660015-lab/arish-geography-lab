@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112a31">
+  <meta name="description" content="منصة تعليمية تفاعلية لاستكشاف جغرافية شمال سيناء ونظم المعلومات الجغرافية ومحاكاة التضاريس والسيول بصورة مبسطة.">
+  <title>المرسم الجغرافي التفاعلي | جامعة العريش</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="العودة إلى الرئيسية" data-go="home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 4 41 14v20L24 44 7 34V14L24 4Z" stroke="currentColor" stroke-width="1.8"/><path d="m24 10 5.1 12.9L24 39l-5.1-16.1L24 10Z" fill="currentColor"/><circle cx="24" cy="24" r="2.4" fill="#f0b66b"/></svg>
+        </span>
+        <span class="brand-copy"><strong>المرسم الجغرافي</strong><small>كلية الآداب · جامعة العريش</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="فتح قائمة الأقسام" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="الأقسام الرئيسية">
+        <button class="nav-link is-active" type="button" data-tab="home" aria-current="page">الرئيسية</button>
+        <button class="nav-link" type="button" data-tab="map-sim">الخريطة والمحاكي</button>
+        <button class="nav-link" type="button" data-tab="gallery">معرض المجسمات</button>
+        <button class="nav-link" type="button" data-tab="quiz">التدريب والاختبارات</button>
+        <button class="nav-link" type="button" data-tab="eval">استمارة التقييم</button>
+        <button class="nav-link ai-nav" type="button" data-tab="assistant">وضع AI</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section id="tab-home" class="tab-panel" data-panel="home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> جغرافية المكان · أدوات تفاعلية</p>
+          <h1 id="home-title">اقرأ تضاريس سيناء،<br><em>واكتشف ما تخفيه الخريطة.</em></h1>
+          <p class="hero-lead">مساحة تعليمية تجمع بين الخريطة الرقمية، ونمذجة سطح الأرض، وأنشطة قصيرة لفهم المكان والظواهر الطبيعية في شمال سيناء.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-tab="map-sim">ابدأ استكشاف الخريطة <span aria-hidden="true">←</span></button>
+            <button class="button button-quiet" type="button" data-tab="gallery">شاهد النماذج</button>
+          </div>
+          <div class="hero-note"><span class="note-icon" aria-hidden="true">✳</span><span>تعلّم بالمشاهدة والتجربة، خطوةً خطوة.</span></div>
+        </div>
+        <div class="hero-visual" aria-label="رسم فني لخطوط تضاريس شمال سيناء" role="img">
+          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+          <svg class="terrain-art" viewBox="0 0 640 440" role="presentation" aria-hidden="true">
+            <defs><linearGradient id="land" x1="0" x2=".9" y1="0" y2="1"><stop offset="0" stop-color="#efbd77"/><stop offset=".48" stop-color="#c78354"/><stop offset="1" stop-color="#427969"/></linearGradient><linearGradient id="sea" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#86b8b2"/><stop offset="1" stop-color="#315a5e"/></linearGradient><clipPath id="shape"><path d="M0 238 58 198l53 19 49-78 51 28 65-91 54 43 54-61 57 89 59 31 51-10 49 63v209H0V238Z"/></clipPath></defs>
+            <path d="M0 238 58 198l53 19 49-78 51 28 65-91 54 43 54-61 57 89 59 31 51-10 49 63v209H0V238Z" fill="url(#land)" opacity=".95"/>
+            <g clip-path="url(#shape)" fill="none" stroke="#ffe8bd" stroke-opacity=".44" stroke-width="1.3">
+              <path d="M-28 248c107-72 155 9 258-82s174-72 258-10 120 46 180 13"/><path d="M-20 268c112-72 163 7 259-77s174-71 254-8 119 42 177 6"/><path d="M-16 291c115-67 168 13 264-62s174-70 250-4 117 42 175 2"/><path d="M-15 315c117-66 168 10 267-48s173-67 246-1 113 41 169 1"/><path d="M-15 339c122-56 169 8 271-31s174-63 243 1 111 39 164 1"/><path d="M-17 363c122-48 173 4 274-15s174-59 238 3 103 37 157 0"/><path d="M-20 387c120-42 175 3 278 1s172-48 231 3 98 36 151 1"/><path d="M32 220c91-76 135-40 204-84s129-89 193-46 95 79 157 69"/><path d="M80 218c64-44 111-25 167-65s112-81 167-48 94 60 140 58"/><path d="M131 218c42-28 78-19 126-51s90-63 138-42 83 44 117 46"/>
+            </g>
+            <path d="M0 0h640v117c-87 11-116-34-198-17-79 17-120 53-193 29C165 104 113 79 0 137V0Z" fill="url(#sea)" opacity=".92"/>
+            <path d="M0 137c113-58 165-33 249-8 73 24 114-12 193-29 82-17 111 28 198 17" fill="none" stroke="#daf0da" stroke-width="3" stroke-opacity=".8"/>
+            <circle cx="335" cy="249" r="9" fill="#f4c87b" stroke="#fff3d9" stroke-width="4"/><circle cx="335" cy="249" r="21" fill="none" stroke="#f4c87b" stroke-opacity=".65"/>
+            <text x="337" y="290" text-anchor="middle" fill="#fff7e8" font-size="14" font-family="sans-serif">وادي العريش</text>
+            <text x="506" y="74" text-anchor="middle" fill="#e8f1e6" font-size="13" font-family="sans-serif">البحر المتوسط</text>
+          </svg>
+          <div class="map-chip"><span class="chip-pulse"></span><span>شمال سيناء · مصر</span></div>
+          <div class="scale-mark"><span>31°08′ شمالاً</span><i></i><span>33°48′ شرقاً</span></div>
+        </div>
+        <div class="hero-index"><span>01</span><i></i><span>استكشف المكان</span></div>
+      </div>
+
+      <section class="intro-strip" aria-label="نبذة عن المرسم">
+        <div class="intro-heading"><span class="section-kicker">من الفكرة إلى المشهد</span><h2>الجغرافيا تُفهم<br>حين نجرّبها.</h2></div>
+        <p>حرّك السطح، غيّر مستوى المطر، ثم راقب كيف تتبدل صورة المشهد. كل أداة هنا مدخل لفهم أوسع للتضاريس والخرائط ونظم المعلومات الجغرافية.</p>
+        <div class="intro-stamp"><span class="stamp-number">GIS</span><span>ملاحظة · تحليل · استكشاف</span></div>
+      </section>
+
+      <section class="features-section" aria-labelledby="feature-title">
+        <div class="section-heading"><div><span class="section-kicker">محطات التعلّم</span><h2 id="feature-title">أدواتك في المرسم</h2></div><p>اختر مسارك، وانتقل بين الخريطة والنموذج والاختبار.</p></div>
+        <div class="feature-grid">
+          <button class="feature-card feature-map" type="button" data-tab="map-sim"><span class="feature-number">01 / المكان</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m5 12 12-6 14 6 12-6v30l-12 6-14-6-12 6V12Z"/><path d="M17 6v30M31 12v30"/><path d="m10 20 4 5-4 5m24-17 5 5-5 5"/></svg></span><strong>خريطة شمال سيناء</strong><span class="feature-desc">انتقل إلى موقع العريش وتعرّف على موضعه في شمال سيناء.</span><span class="feature-arrow" aria-hidden="true">←</span></button>
+          <button class="feature-card feature-sim" type="button" data-tab="map-sim"><span class="feature-number">02 / التضاريس</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m4 33 12-17 8 10 6-8 14 19H4Z"/><path d="M7 40h34M24 27c3 2 6 2 9 0"/><path d="M36 6c-3 5-4 7-4 9a4 4 0 0 0 8 0c0-2-1-4-4-9Z"/></svg></span><strong>محاكي السيول</strong><span class="feature-desc">شكّل سطحاً افتراضياً وراقب استجابة المشهد للمطر.</span><span class="feature-arrow" aria-hidden="true">←</span></button>
+          <button class="feature-card feature-models" type="button" data-tab="gallery"><span class="feature-number">03 / النماذج</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m24 5 18 10v19L24 44 6 34V15L24 5Z"/><path d="m6 15 18 10 18-10M24 25v19M15 10l18 11"/><circle cx="33" cy="12" r="3"/></svg></span><strong>معرض المجسمات</strong><span class="feature-desc">شاهد تصورات تعليمية لمشهد الساحل والوادي والسطح.</span><span class="feature-arrow" aria-hidden="true">←</span></button>
+          <button class="feature-card feature-learn" type="button" data-tab="quiz"><span class="feature-number">04 / التعلّم</span><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 7h28v35H10z"/><path d="m16 17 3 3 5-6M28 18h5M16 29l3 3 5-6M28 30h5"/><path d="M16 7V4h16v3"/></svg></span><strong>اختبر فهمك</strong><span class="feature-desc">أسئلة قصيرة تساعدك على تثبيت المفاهيم الجغرافية.</span><span class="feature-arrow" aria-hidden="true">←</span></button>
+        </div>
+      </section>
+
+      <section class="studio-section" aria-labelledby="studio-title">
+        <div class="section-heading"><div><span class="section-kicker">المرسم في الصورة الأكبر</span><h2 id="studio-title">بين الكارتوغرافيا والتقنيات الرقمية</h2></div><p>تصور تعليمي عام لمكوّنات مرسم الجغرافيا؛ تختلف التجهيزات الفعلية حسب المؤسسة.</p></div>
+        <div class="studio-grid">
+          <article class="studio-card"><span class="studio-index">01 / الأساس التقليدي</span><h3>المرسم الكارتوغرافي والمساحي</h3><p>المكان الذي يربط بين الرسم اليدوي والقياس والعمل الميداني لبناء فهم دقيق للخرائط والتضاريس.</p><ul><li><strong>الرسم والشف:</strong> طاولات رسم هندسية وطاولات مضيئة لتدريب الطلاب على توقيع الظواهر وتكبير الخرائط وتصغيرها.</li><li><strong>النماذج والخرائط:</strong> مجسمات تضاريسية وخرائط طبوغرافية وجيولوجية لدراسة الكنتور والقطاعات.</li><li><strong>الأجهزة المساحية:</strong> الميزان، والتيودوليت، ومحطة الرصد المتكاملة وأجهزة تحديد المواقع للتدريب الميداني.</li></ul></article>
+          <article class="studio-card studio-digital"><span class="studio-index">02 / التطبيقات الحديثة</span><h3>معمل نظم المعلومات والاستشعار عن بعد</h3><p>بيئة لتحليل المعلومات الجغرافية والمرئيات الفضائية وإنتاج الخرائط باستخدام البيانات المكانية.</p><ul><li><strong>التجهيزات:</strong> حواسيب مناسبة لمعالجة البيانات، وماسحات وطابعات خرائط كبيرة المقاس.</li><li><strong>البرمجيات:</strong> QGIS وArcGIS Pro لإنشاء الخرائط والتحليل، وENVI وERDAS Imagine لمعالجة المرئيات؛ وتختلف التراخيص.</li><li><strong>التطبيقات:</strong> تحليل الملاءمة المكانية، ونمذجة المخاطر، والتخطيط العمراني، والأطالس ومشروعات التخرج.</li></ul></article>
+        </div>
+      </section>
+
+      <section class="closing-panel">
+        <div><span class="section-kicker">رحلتك تبدأ من هنا</span><h2>ابدأ بالمشهد. واسأل: لماذا؟</h2><p>التجربة المبسطة لا تستبدل البيانات الميدانية؛ إنها تساعد على طرح الأسئلة الصحيحة.</p></div>
+        <button class="button button-light" type="button" data-tab="map-sim">افتح المرسم <span aria-hidden="true">←</span></button>
+      </section>
+    </section>
+
+    <section id="tab-map-sim" class="tab-panel" data-panel="map-sim" aria-labelledby="map-title" hidden>
+      <div class="page-heading"><div><span class="section-kicker">المكان والتضاريس · 01</span><h1 id="map-title">الخريطة ومحاكي السيول</h1><p>استكشف موقع العريش، ثم جرّب تشكيل سطح افتراضي ومشاهدة أثر زيادة المطر.</p></div><span class="heading-index">01 <i></i> خريطة / نموذج</span></div>
+      <div class="map-layout">
+        <article class="surface-card map-card"><div class="card-head"><div><span class="mini-label">الموقع</span><h2>العريش وشمال سيناء</h2></div><span class="live-pill"><i></i> خريطة تفاعلية</span></div>
+          <div class="map-frame"><div id="arish-map" role="region" aria-label="خريطة تفاعلية لموقع العريش في شمال سيناء"></div><div id="map-fallback" class="map-fallback"><div class="fallback-sea">البحر المتوسط</div><div class="fallback-land"><span class="fallback-ridge ridge-a"></span><span class="fallback-ridge ridge-b"></span><span class="fallback-wadi"></span><span class="fallback-city"><i></i> العريش</span><span class="fallback-coast">الساحل الشمالي</span><span class="fallback-south">جنوب سيناء</span></div><div class="fallback-compass">N</div></div></div>
+          <div class="map-caption"><span>موضع إرشادي لمدينة العريش على ساحل شمال سيناء.</span><a href="https://www.openstreetmap.org/?mlat=31.1321&amp;mlon=33.8039#map=10/31.1321/33.8039" target="_blank" rel="noopener noreferrer">فتح الخريطة بمصدرها <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <aside class="surface-card location-note"><span class="note-symbol" aria-hidden="true">⌖</span><span class="mini-label">بطاقة مكان</span><h2>حافة سيناء الشمالية</h2><p>تقع العريش على ساحل البحر المتوسط، عند مصب وادي العريش. ويُعد الوادي مجرى موسمياً يعبر شبه جزيرة سيناء نحو الساحل.</p><div class="coord-box"><span>إحداثيات إرشادية</span><strong>31.13° شمالاً<br>33.80° شرقاً</strong></div><small>الإحداثيات تقريبية للتوجيه البصري، وليست بيانات مساحية.</small></aside>
+      </div>
+      <article class="surface-card simulator-card">
+        <div class="card-head simulator-head"><div><span class="mini-label">مختبر التضاريس</span><h2>جرّب تشكيل السطح</h2><p>حرّك المؤشر أو اسحب بإصبعك على النموذج. المنطقة الزرقاء تمثل مسارات منخفضة تتجمع فيها المياه افتراضياً.</p></div><button class="button button-outline button-small" id="reset-terrain" type="button"><span aria-hidden="true">↺</span> إعادة ضبط</button></div>
+        <div class="simulator-layout">
+          <div class="terrain-stage"><div class="terrain-label terrain-north"><span>شمال</span><i></i><span>البحر المتوسط</span></div><canvas id="terrain-canvas" aria-label="محاكي تضاريس تفاعلي يوضح السطح ومسارات تجمع المياه الافتراضية" role="img"></canvas><div class="terrain-label terrain-south"><span>جنوب</span><i></i><span>المرتفعات</span></div><div class="terrain-legend"><span><i class="legend-low"></i>منخفض</span><span><i class="legend-mid"></i>متوسط</span><span><i class="legend-high"></i>مرتفع</span><span><i class="legend-water"></i>مياه محاكاة</span></div></div>
+          <div class="sim-controls">
+            <div class="control-block"><label for="rain-slider">شدة المطر <strong id="rain-value">32%</strong></label><input id="rain-slider" type="range" min="0" max="100" value="32"><div class="range-ends"><span>جاف</span><span>غزير</span></div></div>
+            <div class="control-block"><span class="control-title">أداة تشكيل السطح</span><div class="tool-buttons"><button class="tool-button is-selected" id="brush-raise" data-brush="raise" type="button" aria-pressed="true"><span aria-hidden="true">＋</span> رفع</button><button class="tool-button" id="brush-lower" data-brush="lower" type="button" aria-pressed="false"><span aria-hidden="true">−</span> خفض</button></div></div>
+            <div class="control-tip"><span aria-hidden="true">✳</span><p>اضغط واسحب على النموذج لتشكيل مرتفع أو حفر مجرى للماء.</p></div>
+            <div class="sim-status" id="sim-status" aria-live="polite">المشهد جاهز للتجربة</div>
+          </div>
+        </div>
+        <div class="educational-note"><span aria-hidden="true">ⓘ</span><p><strong>للتعلّم فقط:</strong> هذا نموذج بصري مبسّط برسوم ومسارات افتراضية، وليس نموذج جريان هيدرولوجياً أو خريطة ارتفاعات فعلية أو توقعاً أو إنذاراً للسيول. تقدير المخاطر يتطلب بيانات ميدانية ونماذج هيدرولوجية موثوقة.</p></div>
+      </article>
+    </section>
+
+    <section id="tab-gallery" class="tab-panel" data-panel="gallery" aria-labelledby="gallery-title" hidden>
+      <div class="page-heading"><div><span class="section-kicker">النماذج المكانية · 02</span><h1 id="gallery-title">معرض المجسمات</h1><p>مخططات توضيحية تساعد على قراءة شكل الأرض. اختر بطاقة لاستكشاف فكرتها.</p></div><span class="heading-index">02 <i></i> تصوّر / قراءة</span></div>
+      <div class="gallery-intro"><div class="gallery-emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M9 64c18-27 29-26 43-12 15 15 24-8 39-21M9 76c19-23 30-20 44-8 14 12 24-4 38-18M9 88c19-20 30-16 45-5 14 11 23 0 37-14"/></svg></div><div><span class="mini-label">قراءة الشكل قبل الرقم</span><h2>كل مجسّم يروي حكاية مكان.</h2><p>النماذج أدناه رسومات تعليمية تصورية؛ لا تمثل مسحاً هندسياً أو مجسّمات ميدانية منفّذة.</p></div></div>
+      <div class="gallery-grid" id="gallery-grid">
+        <article class="model-card"><div class="model-art art-coast" aria-hidden="true"><svg viewBox="0 0 420 230"><path class="sea-fill" d="M0 0h420v72c-77 24-93-12-162 4S154 111 91 89 34 80 0 104V0Z"/><path class="shore-line" d="M0 104c34-24 28-37 91-15s98 3 167-13 85 20 162-4"/><path class="contour" d="M0 128c53-28 57-14 98 1 42 15 77 8 125-7s73-13 113 4 52 17 84 3M0 154c54-27 60-12 99 1 42 14 79 9 128-2s71-8 111 8 50 14 82-2M0 179c56-24 63-10 101 2 43 13 84 12 131 2s68-3 106 10 50 13 82 0"/><circle cx="281" cy="124" r="8"/></svg><span class="model-tag">الساحل</span></div><div class="model-body"><div class="model-meta"><span>01</span><span>تضاريس ساحلية</span></div><h2>من اليابسة إلى البحر</h2><p>قراءة خط الساحل وانتقال السطح من النطاق الداخلي إلى الشاطئ.</p><button class="text-button" type="button" data-model="coast">تفاصيل النموذج <span aria-hidden="true">←</span></button></div></article>
+        <article class="model-card"><div class="model-art art-wadi" aria-hidden="true"><svg viewBox="0 0 420 230"><path class="mountain-back" d="m0 154 72-82 43 43 64-91 66 76 42-51 63 73 70-53v161H0Z"/><path class="mountain-front" d="m0 179 78-54 55 37 73-72 55 63 54-46 41 39 64-28v112H0Z"/><path class="wadi-line" d="M231 119c-28 21 12 35-15 55s-5 24 11 44"/><path class="contour-light" d="M18 180c53-33 87-35 122-1s50 35 85 15M65 197c45-23 59-16 88 4s50 23 76 6"/><circle cx="226" cy="216" r="6"/></svg><span class="model-tag">الوادي</span></div><div class="model-body"><div class="model-meta"><span>02</span><span>مجرى موسمي</span></div><h2>مسار وادي العريش</h2><p>فكرة مبسطة عن المجرى الذي يجمع الجريان من المرتفعات باتجاه الساحل.</p><button class="text-button" type="button" data-model="wadi">تفاصيل النموذج <span aria-hidden="true">←</span></button></div></article>
+        <article class="model-card"><div class="model-art art-contour" aria-hidden="true"><svg viewBox="0 0 420 230"><path class="hill-base" d="M0 230V175c38 0 54-15 78-32s48-14 65-41 35-57 78-57 50 35 76 57 42 23 61 41 36 32 62 32v55Z"/><g class="contour-lines"><path d="M16 177c40-3 50-26 75-43s47-15 64-44 32-49 66-49 43 31 66 50 42 21 63 43 34 38 54 41"/><path d="M39 184c35-5 50-25 71-38s44-19 59-43 29-43 52-43 38 27 57 44 38 21 57 39 31 35 48 40"/><path d="M65 191c30-8 49-22 69-35s38-18 52-39 22-33 36-33 32 23 49 37 34 20 51 35 27 31 42 38"/><path d="M94 198c23-8 39-17 55-29s31-16 44-31 17-21 29-21 27 18 41 29 28 17 42 30 23 27 35 33"/></g><circle cx="230" cy="75" r="6"/></svg><span class="model-tag">الارتفاع</span></div><div class="model-body"><div class="model-meta"><span>03</span><span>خطوط كنتور</span></div><h2>لغة خطوط الكنتور</h2><p>كيف تساعد الخطوط المتقاربة والمتباعدة على وصف شكل التضاريس؟</p><button class="text-button" type="button" data-model="contour">تفاصيل النموذج <span aria-hidden="true">←</span></button></div></article>
+        <article class="model-card"><div class="model-art art-gis" aria-hidden="true"><svg viewBox="0 0 420 230"><path class="map-grid" d="M34 31h352v168H34zM34 87h352M34 143h352M151 31v168M268 31v168"/><path class="map-river" d="M83 196c29-31 2-50 44-76s12-43 61-61 56 7 82-17"/><path class="map-road" d="M59 164c48-21 81-14 115-49s83-21 125-39 55 4 90-27"/><circle class="map-dot" cx="218" cy="105" r="9"/><circle class="map-ring" cx="218" cy="105" r="19"/><circle class="map-dot-small" cx="304" cy="76" r="5"/><circle class="map-dot-small" cx="127" cy="148" r="5"/><path class="north-arrow" d="m354 52 7-19 7 19-7-4-7 4Z"/></svg><span class="model-tag">الطبقات</span></div><div class="model-body"><div class="model-meta"><span>04</span><span>نظم المعلومات</span></div><h2>طبقات المكان</h2><p>فكرة جمع الطرق والمياه والارتفاعات في طبقات تساعد على المقارنة.</p><button class="text-button" type="button" data-model="gis">تفاصيل النموذج <span aria-hidden="true">←</span></button></div></article>
+      </div>
+      <div class="gallery-footnote"><span aria-hidden="true">✳</span> يمكن تطوير هذه التصورات لاحقاً إلى مجسمات تعليمية أو طبقات بيانات موثّقة.</div>
+    </section>
+
+    <section id="tab-quiz" class="tab-panel" data-panel="quiz" aria-labelledby="quiz-title" hidden>
+      <div class="page-heading"><div><span class="section-kicker">تعلّم بالممارسة · 03</span><h1 id="quiz-title">التدريب والاختبارات</h1><p>خمسة أسئلة سريعة حول الخرائط والتضاريس ووادي العريش.</p></div><span class="heading-index">03 <i></i> فكّر / أجب</span></div>
+      <div class="quiz-layout"><aside class="quiz-aside"><div class="quiz-mark" aria-hidden="true"><span>؟</span><i></i><i></i><i></i></div><span class="mini-label">قبل أن تبدأ</span><h2>اقرأ المشهد،<br>ثم اختر الإجابة.</h2><p>لا يوجد توقيت. يمكنك مراجعة نتيجتك وإعادة الاختبار متى شئت.</p><div class="quiz-aside-stat"><strong>05</strong><span>أسئلة قصيرة</span></div></aside>
+        <article class="surface-card quiz-card" aria-live="polite"><div class="quiz-topline"><span class="quiz-count" id="quiz-count">السؤال 1 من 5</span><span class="quiz-topic" id="quiz-topic">جغرافية المكان</span></div><div class="progress-track" aria-label="تقدم الاختبار"><span id="quiz-progress"></span></div><h2 id="question-text">تحميل السؤال...</h2><div class="answer-list" id="answer-list" role="group" aria-label="اختر إجابة"></div><p class="answer-feedback" id="answer-feedback" aria-live="polite"></p><div class="quiz-actions"><button class="button button-primary" type="button" id="quiz-submit" disabled>تحقق من الإجابة <span aria-hidden="true">←</span></button><button class="text-button reset-quiz" type="button" id="quiz-reset">إعادة البدء</button></div></article>
+      </div>
+    </section>
+
+    <section id="tab-eval" class="tab-panel" data-panel="eval" aria-labelledby="eval-title" hidden>
+      <div class="page-heading"><div><span class="section-kicker">صوتك يطوّر التجربة · 04</span><h1 id="eval-title">استمارة التقييم</h1><p>شارك رأيك لتحسين وضوح الأنشطة وتجربة الاستخدام.</p></div><span class="heading-index">04 <i></i> رأيك / مهم</span></div>
+      <div class="evaluation-layout"><aside class="eval-aside"><span class="eval-star" aria-hidden="true">✳</span><span class="mini-label">نقدّر وقتك</span><h2>ما الذي كان واضحاً؟<br>وما الذي يحتاج إلى تحسين؟</h2><p>هذا النموذج يعمل على جهازك فقط في هذه النسخة. لا تُرسل الإجابات إلى خادم أو جهة خارجية.</p><div class="privacy-note"><span aria-hidden="true">◉</span><span>لا نطلب الاسم أو البريد الإلكتروني.</span></div></aside>
+        <div class="surface-card evaluation-card"><form id="evaluation-form">
+          <fieldset class="rating-field"><legend>كيف تقيّم التجربة عموماً؟</legend><div class="rating-options"><label><input type="radio" name="rating" value="5" required><span><b>٥</b><small>ممتازة</small></span></label><label><input type="radio" name="rating" value="4"><span><b>٤</b><small>جيدة جداً</small></span></label><label><input type="radio" name="rating" value="3"><span><b>٣</b><small>جيدة</small></span></label><label><input type="radio" name="rating" value="2"><span><b>٢</b><small>مقبولة</small></span></label><label><input type="radio" name="rating" value="1"><span><b>١</b><small>تحتاج تطويراً</small></span></label></div></fieldset>
+          <label class="field-label" for="eval-section">أي قسم استخدمت؟</label><select id="eval-section" name="section"><option value="المرسم كله">المرسم كله</option><option value="الخريطة والمحاكي">الخريطة والمحاكي</option><option value="معرض المجسمات">معرض المجسمات</option><option value="التدريب والاختبارات">التدريب والاختبارات</option></select>
+          <label class="field-label" for="eval-notes">ملاحظات أو اقتراحات <span>اختياري</span></label><textarea id="eval-notes" name="notes" rows="5" maxlength="800" placeholder="ما الذي أعجبك؟ وما الذي تقترح إضافته؟"></textarea><div class="character-count"><span id="notes-count">0</span> / 800</div>
+          <div class="form-actions"><button class="button button-primary" type="submit">حفظ التقييم على هذا الجهاز <span aria-hidden="true">←</span></button><button class="text-button" id="clear-evaluation" type="button" hidden>مسح التقييم المحفوظ</button></div><p class="form-status" id="form-status" role="status" aria-live="polite">الحفظ محلي في المتصفح فقط؛ لا يتم إرسال أي بيانات.</p>
+        </form></div>
+      </div>
+    </section>
+    <section id="tab-assistant" class="tab-panel" data-panel="assistant" aria-labelledby="assistant-title" hidden>
+      <div class="page-heading"><div><span class="section-kicker">اسأل واستكشف · 05</span><h1 id="assistant-title">وضع AI · المساعد المعرفي</h1><p>إجابات إرشادية عن الأدوات والخرائط ونظم المعلومات الجغرافية.</p></div><span class="heading-index">05 <i></i> سؤال / معرفة</span></div>
+      <div class="assistant-layout"><aside class="assistant-aside"><div class="assistant-orb" aria-hidden="true">✳</div><span class="mini-label">مساعد ذكي تجريبي</span><h2>بماذا يمكنني<br>أن أساعدك؟</h2><p>اكتب سؤالك أو اختر أحد الموضوعات المقترحة للتعرّف على المرسم التقليدي والمعمل الرقمي.</p><div class="assistant-info">هذا وضع مساعد معرفي محلي بإجابات وقواعد معدّة مسبقاً، وليس نموذجاً توليدياً مباشراً. لربطه بنموذج خارجي يلزم إعداد خدمة خلفية ومفتاح API خاص بالمشروع.</div></aside>
+        <article class="surface-card assistant-card"><div class="assistant-messages" id="assistant-messages" aria-live="polite"><div class="chat-message chat-bot"><span class="chat-avatar">✳</span><div><strong>مرحباً بك في المرسم.</strong><p>اسألني عن الأجهزة المساحية، الخرائط والكنتور، برامج GIS، الاستشعار عن بعد أو محاكي السيول.</p></div></div></div><div class="suggested-questions" aria-label="أسئلة مقترحة"><button type="button" data-question="ما مكونات المرسم التقليدي؟">المرسم التقليدي</button><button type="button" data-question="ما أدوات المعمل الرقمي؟">المعمل الرقمي</button><button type="button" data-question="ما برامج نظم المعلومات الجغرافية؟">برامج GIS</button><button type="button" data-question="ما معنى خطوط الكنتور؟">خطوط الكنتور</button><button type="button" data-question="ما الأجهزة المساحية؟">الأجهزة المساحية</button><button type="button" data-question="ما الاستشعار عن بعد؟">الاستشعار عن بعد</button></div><form id="assistant-form" class="assistant-form"><label class="sr-only" for="assistant-question">اكتب سؤالك</label><input id="assistant-question" type="text" maxlength="300" placeholder="اكتب سؤالك عن المرسم..." autocomplete="off" required><button class="button button-primary" type="submit">اسأل <span aria-hidden="true">←</span></button></form><p class="assistant-disclosure">إجابات معدّة مسبقاً للتعلّم · لا يتم إرسال أسئلتك إلى خادم</p></article></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><span class="footer-mark" aria-hidden="true">∿</span><span><strong>المرسم الجغرافي التفاعلي</strong><small>قسم الجغرافيا ونظم المعلومات الجغرافية · كلية الآداب · جامعة العريش</small></span></div><div class="footer-links"><button type="button" data-tab="home">الرئيسية</button><button type="button" data-tab="map-sim">الخريطة والمحاكي</button><button type="button" data-tab="gallery">المعرض</button><button type="button" data-tab="assistant">وضع AI</button></div><p class="credit-line">إعداد وتصميم وبرمجة: دكتور/ أحمد حمدي عاشور الغول.</p><div class="footer-bottom"><span>تجربة تعليمية تفاعلية في جغرافية شمال سيناء</span><span>© <span id="current-year"></span> · المرسم الجغرافي</span></div></div></footer>
+
+  <dialog class="model-dialog" id="model-dialog" aria-labelledby="dialog-title"><button class="dialog-close" id="dialog-close" type="button" aria-label="إغلاق">×</button><span class="mini-label">بطاقة نموذج</span><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="dialog-question"><span aria-hidden="true">✳</span><span id="dialog-question"></span></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
